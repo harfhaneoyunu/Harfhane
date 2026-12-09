@@ -185,7 +185,24 @@ class _GamePageState extends State<GamePage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [for (var i = 0; i < guess.word.length; i++) _tile(guess.word[i], _markColor(guess.marks[i]))],
             )),
-            if (game.guesses.isEmpty) const Padding(padding: EdgeInsets.only(top: 36), child: Center(child: Icon(Icons.extension, size: 64, color: Colors.white24))),
+          for (var row = 0; row < HarfhaneGameEngine.maxGuesses; row++)
+  Padding(
+    padding: const EdgeInsets.only(bottom: 9),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var col = 0; col < game.wordLength; col++)
+          _tile(
+            row < game.guesses.length
+                ? game.guesses[row].word[col]
+                : '',
+            row < game.guesses.length
+                ? _markColor(game.guesses[row].marks[col])
+                : navy2,
+          ),
+      ],
+    ),
+  ),
             if (game.roundFinished) Padding(padding: const EdgeInsets.only(top: 18), child: Card(color: navy2, child: Padding(
               padding: const EdgeInsets.all(16), child: Column(children: [
                 Text(game.roundWon ? 'TUR SENİN!' : 'TUR TAMAMLANDI', style: const TextStyle(color: gold, fontWeight: FontWeight.bold, fontSize: 19)),
